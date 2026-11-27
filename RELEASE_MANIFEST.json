@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "13d5329c2276bc7a18de79c5043019f5f0fe670990c4ccdd3e2f878acc8c94ec",
-      "bytes": 9078
+      "sha256": "1ff965182fbafc8da0396b41797c663adbfad767c96cf930c0bdde71e972c615",
+      "bytes": 8357
     },
     {
       "path": ".gitignore",
@@ -165,13 +165,13 @@
     },
     {
       "path": "docs/results.md",
-      "sha256": "1dc047b5369bcf2d0c4fa99ea2f379a49fa3c9ee7b0941d41a5fcb27a8841cd9",
-      "bytes": 5454
+      "sha256": "22ca4f616cc22075404edc4db2de2724e35c80e35b31336ea659003bb4df2f27",
+      "bytes": 5400
     },
     {
       "path": "docs/demo.md",
-      "sha256": "46757e395fc53a0ce77168f613ac062482a76041489e2077f106b35c22fb4414",
-      "bytes": 5395
+      "sha256": "bb00352bc377e727f98496c20cab10273d017d12b50d9bab6bdc9e83157fea76",
+      "bytes": 5418
     },
     {
       "path": "package.json",
