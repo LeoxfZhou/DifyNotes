@@ -1,0 +1,105 @@
+# Configuration template only. Adapt the internal service URL and fill the secret in Dify.
+# No real credential, application ID, dataset ID, or deployed service is included.
+app:
+  name: DifyNotes retrieval configuration template
+  mode: workflow
+  icon: 📚
+  icon_background: '#E8F1EC'
+kind: app
+version: 0.7.0
+workflow:
+  environment_variables:
+  - id: 00000000-0000-4000-8000-000000000001
+    name: SEMANTIC_SERVICE_TOKEN
+    value_type: secret
+    value: ""
+    description: Set a private token matching the retrieval service before running.
+    selector: []
+  conversation_variables: []
+  features: {}
+  graph:
+    nodes:
+    - id: start
+      position:
+        x: 0
+        y: 0
+      type: custom
+      data:
+        title: 输入问题
+        type: start
+        variables:
+        - variable: query
+          label: 问题
+          type: text-input
+          required: true
+          max_length: 1000
+        - variable: mode
+          label: mode
+          type: text-input
+          required: true
+          max_length: 20
+    - id: retrieval
+      position:
+        x: 300
+        y: 0
+      type: custom
+      data:
+        title: 本地语义检索
+        type: http-request
+        method: post
+        url: http://notes-retrieval:18886/retrieval
+        authorization:
+          type: api-key
+          config:
+            type: bearer
+            api_key: '{{#env.SEMANTIC_SERVICE_TOKEN#}}'
+        headers: 'Content-Type: application/x-www-form-urlencoded'
+        params: ''
+        body:
+          type: x-www-form-urlencoded
+          data:
+          - key: query
+            type: text
+            value: '{{#start.query#}}'
+          - key: mode
+            type: text
+            value: '{{#start.mode#}}'
+          - key: top_k
+            type: text
+            value: '30'
+        timeout:
+          connect: 10
+          read: 120
+          write: 30
+    - id: end
+      position:
+        x: 600
+        y: 0
+      type: custom
+      data:
+        title: 返回命中片段
+        type: end
+        outputs:
+        - variable: results
+          value_selector:
+          - retrieval
+          - body
+    edges:
+    - id: start-retrieval
+      source: start
+      target: retrieval
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: start
+        targetType: http-request
+    - id: retrieval-end
+      source: retrieval
+      target: end
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: http-request
+        targetType: end

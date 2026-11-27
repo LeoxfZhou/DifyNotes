@@ -1,0 +1,38 @@
+{
+  "profile": "dify-demo-hybrid",
+  "kind": "advisory_profile_not_automatically_loaded",
+  "purpose": "Synthetic-note demonstration candidate, not a default-service switch",
+  "retrieval": {
+    "mode": "hybrid",
+    "embedding_model": "text-embedding-3-small",
+    "embedding_dimensions": 1536,
+    "lexical_method": "BM25",
+    "rrf_k": 60,
+    "candidate_cosine_min": 0.45,
+    "max_distinct_notes": 5,
+    "gate": "off"
+  },
+  "api": {
+    "search_path": "/api/gate/search",
+    "request_example": {"query": "Find the synthetic example note", "gate": "off"},
+    "health_path": "/api/gate/health?gate=off"
+  },
+  "budget": {
+    "approved_local_cumulative_limit_usd": 5,
+    "ledger_must_be_preserved": true,
+    "not_provider_account_balance": true
+  },
+  "publication": {
+    "data_policy": "new_synthetic_notes_only",
+    "real_notes_auto_publish": false,
+    "credentials": "server_side_placeholders_only",
+    "status": "candidate_pending_review"
+  },
+  "limits": [
+    "This JSON documents intent; the service does not load it automatically.",
+    "Gate off does not remove the existing hybrid candidate cosine threshold.",
+    "Historical note-v2 hybrid was measured; out-of-scope rejection failed.",
+    "Provider quota was exhausted at last diagnosis; cached success is not proof of online availability.",
+    "Existing local default UI remains its historical Top3 implementation."
+  ]
+}

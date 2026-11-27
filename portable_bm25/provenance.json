@@ -1,0 +1,12 @@
+{
+  "source_version": "note-ranking-v1",
+  "sources": {
+    "backend/note_ranking.py": "57f50a9acefad8c8f40fd1cea6c29d06f68642004ada7582d7cab54322e08f9b",
+    "backend/ranking.py": "f244844dd61bb8515ba1f903f8bcfea12b91612bfc00595e8e72baafc446e909"
+  },
+  "changes": [
+    "Self-contained STOP/snippet helpers",
+    "Sorted query terms for deterministic floating accumulation; same formulas"
+  ],
+  "network": false
+}

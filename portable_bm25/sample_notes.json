@@ -1,0 +1,1 @@
+[{"note_id":"sample-cache","title":"缓存基础","path":"demo/cache.md","content":"# 缓存基础\n缓存 cache 保存可复用结果，减少重复计算。\n## 失效\n更新数据时同步清理缓存。"},{"note_id":"sample-garden","title":"花园记录","path":"demo/garden.md","content":"# 花园记录\n玫瑰需要适量浇水。"}]

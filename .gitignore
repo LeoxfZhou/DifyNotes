@@ -1,0 +1,14 @@
+.venv/
+.env
+.env.*
+!.env.example
+notes/
+.agents/
+.codex/
+.aws/
+__pycache__/
+.DS_Store
+data/
+node_modules/
+frontend/dist/
+runtime/

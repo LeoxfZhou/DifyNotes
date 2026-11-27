@@ -1,0 +1,64 @@
+app:
+  name: 笔记定位助手
+  mode: workflow
+  icon: 📚
+  icon_background: '#E8F1EC'
+kind: app
+version: 0.7.0
+workflow:
+  environment_variables: []
+  conversation_variables: []
+  features: {}
+  graph:
+    nodes:
+      - id: start
+        position: {x: 0, y: 0}
+        type: custom
+        data:
+          title: 输入问题
+          type: start
+          variables:
+            - variable: query
+              label: 问题
+              type: text-input
+              required: true
+              max_length: 1000
+      - id: retrieval
+        position: {x: 300, y: 0}
+        type: custom
+        data:
+          title: 笔记检索
+          type: knowledge-retrieval
+          dataset_ids: [REPLACE_WITH_LOCAL_DATASET_ID]
+          query_variable_selector: [start, query]
+          retrieval_mode: multiple
+          multiple_retrieval_config:
+            top_k: 10
+            score_threshold: 0.0
+            reranking_enable: false
+            reranking_mode: reranking_model
+          metadata_filtering_mode: disabled
+      - id: end
+        position: {x: 600, y: 0}
+        type: custom
+        data:
+          title: 返回命中片段
+          type: end
+          outputs:
+            - variable: results
+              value_selector: [retrieval, result]
+    edges:
+      - id: start-retrieval
+        source: start
+        target: retrieval
+        sourceHandle: source
+        targetHandle: target
+        type: custom
+        data: {sourceType: start, targetType: knowledge-retrieval}
+      - id: retrieval-end
+        source: retrieval
+        target: end
+        sourceHandle: source
+        targetHandle: target
+        type: custom
+        data: {sourceType: knowledge-retrieval, targetType: end}

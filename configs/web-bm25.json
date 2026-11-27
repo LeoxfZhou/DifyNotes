@@ -1,0 +1,39 @@
+{
+  "profile": "portable-web-bm25",
+  "kind": "advisory_profile_not_automatically_loaded",
+  "purpose": "Independent website integration candidate",
+  "retrieval": {
+    "implementation": "portable_bm25",
+    "method": "BM25",
+    "max_distinct_notes": 5,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "dependencies": {
+    "dify": false,
+    "external_model_api": false,
+    "embedding_vectors": false
+  },
+  "publication": {
+    "demo_data_policy": "new_synthetic_notes_only",
+    "real_notes_auto_publish": false,
+    "status": "candidate_pending_review"
+  },
+  "limits": [
+    "This JSON documents intended use; it is not automatically loaded by runtime code.",
+    "Website UI integration and deployment require separate work and verification.",
+    "Same-artifact historical response parity was verified offline; historical Dify API latency is not portable-module performance.",
+    "Lexical matching is not semantic understanding or reliable out-of-scope detection."
+  ],
+  "verification": {
+    "kind": "offline_same_artifact_historical_parity",
+    "notes": 69,
+    "chunks": 2749,
+    "old_cases": 30,
+    "mismatches": 0,
+    "in_scope_hit_at_5": "19/20",
+    "out_of_scope_false_positive": "10/10",
+    "network_requests": 0,
+    "new_blind_evaluation": false
+  }
+}

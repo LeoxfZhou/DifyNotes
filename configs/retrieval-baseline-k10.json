@@ -1,0 +1,8 @@
+{
+  "candidate_limit": 10,
+  "formula": "0.75*body_idf_coverage+0.25*section_idf_coverage",
+  "mode": "baseline",
+  "threshold": 0.3,
+  "tokenizer": "nfkc-en-word-zh-bigram-v1",
+  "version": "lexical-v1"
+}

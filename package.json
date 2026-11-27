@@ -1,0 +1,1 @@
+{"name":"dify-notes-local","private":true,"type":"module","scripts":{"build":"node frontend/build.mjs","check":"node --check frontend/src/app.js"},"dependencies":{"katex":"^0.16.22","mermaid":"^11.12.0"},"devDependencies":{"esbuild":"^0.25.0"}}
